@@ -1,4 +1,4 @@
-# Browser Bridge Ext for local coding harness
+# Browser Bridge Ext
 
 Let an AI coding agent drive your real Chrome, Edge, or Firefox — without headless, without Selenium, without
 losing your login sessions. It turns your browser into a tool any local agent can use.
@@ -72,7 +72,7 @@ The popup shows a green dot when the extension is connected.
 **MCP clients:** most agents accept the standard config:
 
 ```json
-{ "mcpServers": { "browser": { "command": "node", "args": ["D:/.Net/Projects/BrowserBridgeExt/dist/bridge.cjs"] } } }
+{ "mcpServers": { "browser": { "command": "node", "args": ["/path/to/BrowserBridgeExt/dist/bridge.cjs"] } } }
 ```
 
 **Hermes Agent** (`~/.hermes/config.yaml`):
@@ -81,7 +81,7 @@ The popup shows a green dot when the extension is connected.
 mcp_servers:
   browser:
     command: node
-    args: ["D:/.Net/Projects/BrowserBridgeExt/dist/bridge.cjs"]
+    args: ["/path/to/BrowserBridgeExt/dist/bridge.cjs"]
 ```
 
 **Pi, or any harness without MCP:** copy `dist/SKILL.md` into its skills folder, or paste it into
@@ -165,14 +165,9 @@ Branded Chrome 137+ ignores `--load-extension`, so headless needs one of:
 - **Chrome for Testing / Chromium** (no manual step): `node dist/bridge.cjs get-chromium` once, then
   `node dist/bridge.cjs headless --browser testing`.
 - **Branded Chrome or Edge**: `node dist/bridge.cjs headless --browser chrome --setup` opens a window on a dedicated profile.
-  Enable Developer mode, click *Load unpacked*, choose `dist\chrome`, close it. After that
+  Enable Developer mode, click *Load unpacked*, choose `dist/chrome`, close it. After that
   `node dist/bridge.cjs headless --browser chrome` starts it headless.
 
 Headless instances report as `chrome-headless`; target them with `BROWSERBRIDGE_BROWSER=headless`. They run
 on a throwaway profile (`~/.browserbridge/headless-profile`).
 After rebuilding the extension, delete that profile, because Chrome caches the old extension code in it.
-
-## License
-
-MIT License — free for personal, educational, and non-commercial use.
-Commercial / business use requires a paid license. Contact [vikjsingh84](https://github.com/vikjsingh84).
